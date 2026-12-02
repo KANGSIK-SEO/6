@@ -1,34 +1,28 @@
-# Tech Blog Digest (2026-12-01)
+# Tech Blog Digest (2026-12-02)
 
-_21 article(s)_
+_15 article(s)_
 
 ## Silicon Valley / US
 
-- **AWS Machine Learning** · 2026-11-30 — [Navigating EU AI Act requirements for LLM fine-tuning on Amazon SageMaker AI](https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-sagemaker-ai/)
-- **AWS News** · 2026-12-01 — [AWS builds new paths from idea to app for developers](https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/)
-- **Amazon Science** · 2026-11-30 — [Toward sample-efficient agentic post-training](https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training)
-- **Cloudflare** · 2026-12-01 — [Post-quantum cryptography is still safe](https://blog.cloudflare.com/pq-is-still-safe/)
-- **GitHub** · 2026-11-30 — [More agents, fewer blind spots: Inside GitHub Copilot code review](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)
-- **GitHub** · 2026-11-30 — [Private vulnerability reporting is reshaping open source security on GitHub](https://github.blog/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/)
-- **Google (The Keyword)** · 2026-11-30 — [What this year’s Black Friday trends say about how people shop](https://blog.google/products-and-platforms/products/shopping/black-friday-trends-2026/)
-- **Google (The Keyword)** · 2026-11-30 — [How agents are reshaping software engineering](https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/)
-- **Google (The Keyword)** · 2026-11-30 — [We're rolling out a new model training control for Search Services History.](https://blog.google/products-and-platforms/products/search/search-services-history-controls/)
-- **Google Research** · 2026-11-30 — [Bringing climate risk into focus with GenFocal](https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/)
-- **Microsoft Research** · 2026-11-30 — [Forgotten, or just hidden? Stress testing how AI models unlearn](https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/)
-- **NVIDIA** · 2026-12-01 — [NVIDIA Advances Wireless Networks as Platforms for Physical AI](https://blogs.nvidia.com/blog/wireless-networks-physical-ai/)
-- **NVIDIA** · 2026-12-01 — [NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit](https://blogs.nvidia.com/blog/geonemo-open-toolkit/)
-- **NVIDIA** · 2026-12-01 — [NVIDIA Expands Its Genesis Mission Work With New Fusion Technology to Advance Discovery of New Energy Sources](https://blogs.nvidia.com/blog/genesis-mission-fusion-research/)
-- **NVIDIA** · 2026-12-01 — [Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed Research](https://blogs.nvidia.com/blog/healthcare-leaders-patients-better-treatments-speed-research/)
-- **NVIDIA** · 2026-12-01 — [From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA Technologies](https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/)
-- **NVIDIA** · 2026-12-01 — [America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers](https://blogs.nvidia.com/blog/america-industrial-expansion-chip-production-jobs-local-suppliers/)
-- **NVIDIA** · 2026-12-01 — [NVIDIA Announces Model Risk Bench to Help Identify and Mitigate Safety Risks](https://blogs.nvidia.com/blog/open-model-risk-management-framework/)
-- **NVIDIA** · 2026-12-01 — [NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough in Quantum Error Correction](https://blogs.nvidia.com/blog/us-quantum-groq-3-lpx-error-correction/)
-- **NVIDIA** · 2026-12-01 — [NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device](https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/)
-- **Netflix Tech** · 2026-11-30 — [How Netflix Turns Low-Fidelity Media into Production-Grade HDR with GlowNet](https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da?source=rss----2615bd06b42e---4)
+- **AWS News** · 2026-12-02 — [AWS helps agents do more with your data](https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/)
+- **AWS News** · 2026-12-01 — [AWS builds for more ambitious agents](https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/)
+- **Cloudflare** · 2026-12-02 — [Varlock is joining Cloudflare](https://blog.cloudflare.com/varlock-joins-cloudflare/)
+- **Google (The Keyword)** · 2026-12-02 — [Introducing Gemini 4 Live and Gemini 4 Live Translate](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/)
+- **Google (The Keyword)** · 2026-12-02 — [We’re announcing new energy, infrastructure, and community investments in Columbia County, Georgia.](https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/columbia-county-georgia/)
+- **Google (The Keyword)** · 2026-12-01 — [4 new updates in the Android 17 December release](https://blog.google/products-and-platforms/platforms/android/android-17-december-2026-release/)
+- **Google (The Keyword)** · 2026-12-01 — [December Android Drop: Share moments with tap to share, video maker, and more](https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/)
+- **Google (The Keyword)** · 2026-12-01 — [Create polished videos out of your everyday clips in Google Photos.](https://blog.google/products-and-platforms/products/photos/google-photos-video-maker/)
+- **NVIDIA** · 2026-12-02 — [NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines](https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/)
+- **NVIDIA** · 2026-12-01 — [NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’](https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/)
+- **NVIDIA** · 2026-12-01 — [NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents](https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/)
+- **NVIDIA** · 2026-12-01 — [NVIDIA’s Ian Buck: America’s SI Infrastructure Is Being Built at Home, and Headed to Orbit](https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/)
+- **NVIDIA** · 2026-12-01 — [NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI](https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/)
+- **OpenAI** · 2026-12-02 — [Bringing dots to more people in ChatGPT](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt)
+- **Stripe** · 2026-12-02 — [Launch global cards faster with Stripe’s managed stablecoin card program](https://stripe.com/blog/launch-global-cards-faster-with-stripes-managed-stablecoin-card-program)
 
 ## Feeds with errors
 - Microsoft AI: network error: 410 Client Error: Gone for url: https://blogs.microsoft.com/ai/feed/
+- Meta AI: network error: 404 Client Error: Not Found for url: https://ai.meta.com/blog/rss/
 - Uber Engineering: network error: 404 Client Error: Not Found for url: https://www.uber.com/us/en/blog/engineering/rss/
 - Baidu Research: parse error: mismatched tag: line 57, column 2
-- Meta AI: network error: 404 Client Error: Not Found for url: https://ai.meta.com/blog/rss/
 - Alibaba Cloud: parse error: mismatched tag: line 107, column 172
