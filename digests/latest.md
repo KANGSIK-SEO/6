@@ -1,38 +1,47 @@
-# Tech Blog Digest (2026-12-10)
+# Tech Blog Digest (2026-12-11)
 
-_23 article(s)_
+_34 article(s)_
 
-## China
-
-- **Meituan Tech** · 2026-12-10 — [让 Agent “看懂”业务数据：本体（Ontology）在搜索运营中的探索与实践](https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html)
 ## Silicon Valley / US
 
-- **AWS Machine Learning** · 2026-12-09 — [Enable safe agentic payments through your agent with AgentCore payments](https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/)
-- **AWS Machine Learning** · 2026-12-09 — [AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay](https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/)
-- **Cloudflare** · 2026-12-10 — [Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium](https://blog.cloudflare.com/1111-withdrawal-from-belgium/)
-- **Cloudflare** · 2026-12-09 — [Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed](https://blog.cloudflare.com/new-security-audit-skill/)
-- **Cloudflare** · 2026-12-09 — [Bringing consent-aware real user monitoring to Cloudflare Zaraz](https://blog.cloudflare.com/consent-aware-rum-zaraz/)
-- **Cloudflare** · 2026-12-09 — [Why Cloudflare supports Freedom House's Freedom on the Net](https://blog.cloudflare.com/freedom-on-the-net/)
-- **GitHub** · 2026-12-10 — [GitHub availability report: November 2026](https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/)
-- **GitHub** · 2026-12-09 — [Creative coding from algoraves to quantum computing](https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/)
-- **GitHub** · 2026-12-09 — [12 years of the GitHub Security Bug Bounty program](https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/)
-- **Google (The Keyword)** · 2026-12-10 — [These organizations are applying AI to climate and nature solutions](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ai-planet-accelerator-demo-day-2026/)
-- **Google (The Keyword)** · 2026-12-09 — [Raising the bar on quality in Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/)
-- **Google (The Keyword)** · 2026-12-09 — [Try your Google AI Ultra plan in eligible coding agents](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/)
-- **Google (The Keyword)** · 2026-12-09 — [Partnering with scientists and clinicians to advance cancer research](https://blog.google/innovation-and-ai/technology/health/ai-cancer-research-partnerships/)
-- **Google (The Keyword)** · 2026-12-09 — [We’re co-designing an AI research assistant for policymakers.](https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/)
-- **Google (The Keyword)** · 2026-12-09 — [Google DeepMind and Cancer Research UK are launching a new fellowship for data science.](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cancer-research-uk-fellowship/)
-- **Google (The Keyword)** · 2026-12-09 — [Discover 2026’s top movies and shows on Google TV](https://blog.google/products-and-platforms/platforms/google-tv/google-tv-annual-recap-2026/)
-- **Google (The Keyword)** · 2026-12-09 — [7 ways to take the stress out of wedding planning with Gemini](https://blog.google/products-and-platforms/products/gemini/wedding-planning-gemini/)
-- **Google (The Keyword)** · 2026-12-09 — [Bringing the Gemini agent to businesses everywhere](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
-- **Google (The Keyword)** · 2026-12-09 — [Bringing a Google quantum computer to MIT’s campus](https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/)
-- **Meta Engineering** · 2026-12-09 — [Battery Life Engineering for AI Glasses](https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/)
-- **OpenAI** · 2026-12-09 — [OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm](https://openai.com/index/violence-interventions-in-chatgpt)
-- **OpenAI** · 2026-12-09 — [How Mazda and OpenAI are rethinking automotive design with Astra](https://openai.com/index/mazda-openai-automotive-design-astra)
+- **AWS Machine Learning** · 2026-12-10 — [How Jamf built an agentic AI assistant with Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/)
+- **AWS Machine Learning** · 2026-12-10 — [Build conversational voice agents on WebRTC with Amazon IVS](https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/)
+- **AWS Machine Learning** · 2026-12-10 — [How Databox built personalization into Genie with Amazon Bedrock AgentCore Memory](https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/)
+- **AWS Machine Learning** · 2026-12-10 — [Track agent failures with continuous insights in Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/)
+- **AWS Machine Learning** · 2026-12-10 — [Amazon SageMaker AI now announces integration with AWS Glue Data Catalog and AWS Context](https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/)
+- **AWS Machine Learning** · 2026-12-10 — [Accelerate data preparation with the Amazon SageMaker AI optimizer](https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/)
+- **AWS Machine Learning** · 2026-12-10 — [From approval to enforcement: How Hyland and AWS built AI agent governance with AgentCore](https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/)
+- **AWS Machine Learning** · 2026-12-10 — [How GUESS builds shoppable looks with Amazon Bedrock](https://aws.amazon.com/blogs/machine-learning/how-guess-builds-shoppable-looks-with-amazon-bedrock/)
+- **Amazon Science** · 2026-12-10 — [Formally verifying authorization decisions with Verus](https://www.amazon.science/blog/formally-verifying-authorization-decisions-with-verus)
+- **Amazon Science** · 2026-12-10 — [Shoring up the AutomationBench benchmark](https://www.amazon.science/blog/shoring-up-the-automationbench-benchmark)
+- **Cloudflare** · 2026-12-10 — [What we learned from scaling Git to 40 million repos in 3 months](https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/)
+- **Cloudflare** · 2026-12-10 — [Introducing Cloud Workload Security: A policy check before cloud changes](https://blog.cloudflare.com/introducing-cloud-workload-security/)
+- **GitHub** · 2026-12-10 — [Update on the May 2026 GitHub security incident](https://blog.github.com/security/update-on-the-may-2026-github-security-incident/)
+- **Google (The Keyword)** · 2026-12-11 — [Dispatch, REPLACED, OKU, and more indie games launch on Googlebooks and more devices.](https://blog.google/products-and-platforms/platforms/google-play/googlebook-indie-games/)
+- **Google (The Keyword)** · 2026-12-10 — [Fitbit Air adds 12 new workouts, swim heart rate tracking, and more](https://blog.google/products-and-platforms/devices/fitbit/fitbit-air-december-updates/)
+- **Google (The Keyword)** · 2026-12-10 — [Get more done in Chrome with 3 updates to skills](https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/)
+- **Google (The Keyword)** · 2026-12-10 — [Accurate, robust transcription for real-world audio](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/)
+- **Google (The Keyword)** · 2026-12-10 — [New updates to SynthID Detector](https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/)
+- **Google (The Keyword)** · 2026-12-10 — [UCP checkout expands across Google and more platforms](https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/)
+- **Google (The Keyword)** · 2026-12-10 — [Playground is expanding to more countries and languages around the world.](https://blog.google/innovation-and-ai/technology/ai/playground-expansion/)
+- **Google (The Keyword)** · 2026-12-10 — [The American Medical Association brings our AI training to healthcare professionals.](https://blog.google/company-news/outreach-and-initiatives/grow-with-google/american-medical-association-ai-certificate/)
+- **Google (The Keyword)** · 2026-12-10 — [Search Live adds new visual responses for your voice conversations.](https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/)
+- **Google (The Keyword)** · 2026-12-10 — [Spark new demand in 2027 with December’s Demand Gen Drop.](https://blog.google/products/ads-commerce/demand-gen-drop-december-2026/)
+- **Google (The Keyword)** · 2026-12-10 — [Hand off more to-dos with new connected apps in Gemini.](https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/)
+- **Google (The Keyword)** · 2026-12-10 — [Our work with the Farm Bureau to support U.S. farmers](https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/)
+- **Google (The Keyword)** · 2026-12-10 — [Our latest fraud and scams advisory](https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/)
+- **Google (The Keyword)** · 2026-12-10 — [Intelligent eyewear is here: 10 ways to get the most out of your frames](https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/)
+- **Google (The Keyword)** · 2026-12-10 — [How we’re supporting a quantum-ready workforce in Illinois.](https://blog.google/company-news/outreach-and-initiatives/google-org/quantum-ready-workforce-illinois/)
+- **Meta Engineering** · 2026-12-10 — [Oblivious HTTP (OHTTP): Raising the Bar for Privacy at Meta](https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/)
+- **Microsoft Research** · 2026-12-11 — [Research Shaping the Future of AI: Microsoft at NeurIPS 2026](https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/)
+- **NVIDIA** · 2026-12-10 — [Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents](https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/)
+- **OpenAI** · 2026-12-10 — [Investing in San Francisco](https://openai.com/index/investing-in-san-francisco-housing)
+- **OpenAI** · 2026-12-10 — [Honoring human rights defenders](https://openai.com/index/honoring-human-rights-defenders)
+- **OpenAI** · 2026-12-10 — [Additional privacy information for Australian users](https://openai.com/policies/au-privacy-information)
 
 ## Feeds with errors
 - Microsoft AI: network error: 410 Client Error: Gone for url: https://blogs.microsoft.com/ai/feed/
 - Uber Engineering: network error: 404 Client Error: Not Found for url: https://www.uber.com/us/en/blog/engineering/rss/
-- Meta AI: parse error: not well-formed (invalid token): line 1, column 34995
+- Meta AI: parse error: not well-formed (invalid token): line 1, column 34957
 - Baidu Research: parse error: mismatched tag: line 57, column 2
 - Alibaba Cloud: parse error: mismatched tag: line 107, column 172
