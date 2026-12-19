@@ -1,30 +1,27 @@
-# Tech Blog Digest (2026-12-18)
+# Tech Blog Digest (2026-12-19)
 
-_17 article(s)_
+_14 article(s)_
 
 ## Silicon Valley / US
 
-- **AWS Machine Learning** · 2026-12-17 — [Build and refine dashboards through conversation in AWS Quick](https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/)
-- **AWS Machine Learning** · 2026-12-17 — [Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2](https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/)
-- **AWS Machine Learning** · 2026-12-17 — [How operations teams use AWS Quick to achieve operational excellence](https://aws.amazon.com/blogs/machine-learning/how-operations-teams-use-aws-quick-to-achieve-operational-excellence/)
-- **AWS Machine Learning** · 2026-12-17 — [Where to split large models across GPU nodes, Part 1: Training](https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/)
-- **AWS Machine Learning** · 2026-12-17 — [Where to split large models across GPU nodes, Part 2: Inference](https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/)
-- **AWS Machine Learning** · 2026-12-17 — [From baseline to best model: Customizing and hosting models with SageMaker AI optimizer](https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/)
-- **GitHub** · 2026-12-17 — [How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/)
-- **Google (The Keyword)** · 2026-12-17 — [Here’s how we help cities time traffic lights to cut emissions.](https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-ask-a-scientist-video/)
-- **Google (The Keyword)** · 2026-12-17 — [Google.org supports pediatric literacy in Georgia.](https://blog.google/company-news/outreach-and-initiatives/google-org/wellstar-small-talk-georgia-literacy/)
-- **Google (The Keyword)** · 2026-12-17 — [Inside our project to curb stop-and-go traffic](https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/)
-- **Google (The Keyword)** · 2026-12-17 — [Google Play introduced more ways to reach, build, and grow in 2026.](https://blog.google/products-and-platforms/platforms/google-play/2026-wrapped/)
-- **Google (The Keyword)** · 2026-12-17 — [A new fund to help scientists validate AI-generated ideas](https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/)
-- **Google (The Keyword)** · 2026-12-17 — [Introducing EmbeddingGemma for Biomedicine](https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/)
-- **Google (The Keyword)** · 2026-12-17 — [Try the new Google Finance app on iOS for real-time market data and instant insights.](https://blog.google/products-and-platforms/products/search/google-finance-ios-app/)
-- **Google (The Keyword)** · 2026-12-17 — [What artists taught us about creative tools in 2026](https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/)
-- **NVIDIA** · 2026-12-17 — [Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents](https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/)
-- **OpenAI** · 2026-12-17 — [Global post-election report](https://openai.com/index/global-post-election-report)
+- **AWS Machine Learning** · 2026-12-18 — [Introducing GLM 5.4 on Amazon Bedrock](https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/)
+- **AWS Machine Learning** · 2026-12-18 — [Set numeric targets in Amazon SageMaker AI inference recommendations](https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/)
+- **AWS Machine Learning** · 2026-12-18 — [Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/)
+- **Amazon Science** · 2026-12-18 — [Finding communities in a token graph speeds up long-context LLM inference](https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference)
+- **Cloudflare** · 2026-12-18 — [Observing BGP during an RPKI outage](https://blog.cloudflare.com/bgp-during-rpki-outage/)
+- **GitHub** · 2026-12-18 — [Adding custom CodeQL queries to Code Scanning](https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/)
+- **Google (The Keyword)** · 2026-12-18 — [Google’s 2026 year in review: Research breakthroughs for the agentic era](https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/)
+- **Google (The Keyword)** · 2026-12-18 — [Introducing Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
+- **Google Research** · 2026-12-18 — [Why Europe’s search data sharing mandate puts users’ privacy at risk](https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/)
+- **Google Research** · 2026-12-18 — [Mathematical proof discovery with Gemini](https://research.google/blog/mathematical-proof-discovery-with-gemini/)
+- **Google Research** · 2026-12-18 — [Beyond the bottleneck: Rapid AI prototyping with Model Specializer](https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/)
+- **OpenAI** · 2026-12-18 — [Staying in the loop: Measuring human oversight of agent-mediated AI research](https://openai.com/index/human-oversight-of-ai-research)
+- **OpenAI** · 2026-12-18 — [How we built Intelligent UI in ChatGPT](https://openai.com/index/how-we-built-intelligent-ui)
+- **OpenAI** · 2026-12-18 — [Introducing GPT-Live-1.2 with full-duplex video](https://openai.com/index/introducing-gpt-live-1-2)
 
 ## Feeds with errors
 - Microsoft AI: network error: 410 Client Error: Gone for url: https://blogs.microsoft.com/ai/feed/
-- Meta AI: parse error: not well-formed (invalid token): line 1, column 34927
 - Uber Engineering: network error: 404 Client Error: Not Found for url: https://www.uber.com/us/en/blog/engineering/rss/
 - Baidu Research: parse error: mismatched tag: line 57, column 2
+- Meta AI: parse error: not well-formed (invalid token): line 1, column 34953
 - Alibaba Cloud: parse error: mismatched tag: line 107, column 172
