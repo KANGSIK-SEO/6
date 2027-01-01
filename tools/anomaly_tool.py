@@ -1,13 +1,10 @@
-"""
-Anomaly Detector Tool - Detects forgery patterns
-Uses Azure Anomaly Detector to identify unusual patterns in artwork analysis
+"""Anomaly Detector Tool - Detects forgery patterns.
+
+Uses Azure Anomaly Detector to identify unusual patterns in artwork analysis.
 """
 
-import json
 import os
 from typing import Any, Dict, List
-
-import httpx
 
 try:
     from azure.ai.anomalydetector import AnomalyDetectorClient
@@ -19,11 +16,10 @@ except ImportError:
 
 
 class AnomalyDetector:
-    """Detects forgery patterns using Azure Anomaly Detector"""
+    """Detects forgery patterns using Azure Anomaly Detector."""
 
     def __init__(self, endpoint: str = None, key: str = None):
-        """
-        Initialize Anomaly Detector for forgery detection.
+        """Initialize Anomaly Detector for forgery detection.
 
         Args:
             endpoint: Azure Anomaly Detector endpoint
@@ -52,11 +48,11 @@ class AnomalyDetector:
     def detect_forgery_patterns(
         self, vision_data: Dict[str, Any]
     ) -> Dict[str, Any]:
-        """
-        Detect forgery patterns based on vision analysis.
+        """Detect forgery patterns based on vision analysis.
 
         Args:
-            vision_data: Vision API analysis results with colors, tags, confidence
+            vision_data: Vision API analysis results with colors, tags,
+                confidence
 
         Returns:
             Forgery risk assessment with anomaly scores
@@ -75,7 +71,7 @@ class AnomalyDetector:
     def _extract_features_from_vision(
         self, vision_data: Dict[str, Any]
     ) -> List[float]:
-        """Extract numeric features for anomaly detection"""
+        """Extract numeric features for anomaly detection."""
         features = []
 
         # Color confidence
@@ -103,15 +99,8 @@ class AnomalyDetector:
         return features
 
     def _detect_with_azure(self, features: List[float]) -> Dict[str, Any]:
-        """Use Azure Anomaly Detector for detection"""
+        """Use Azure Anomaly Detector for detection."""
         try:
-            # Prepare time series data (treat features as sequential measurements)
-            request_body = {
-                "series": [{"value": f} for f in features],
-                "granularity": "daily",
-                "sensitivity": 95,  # High sensitivity for forgery detection
-            }
-
             # Call Anomaly Detector
             # Note: In production, would use proper API call
             print("  📡 Analyzing patterns with Azure Anomaly Detector")
@@ -123,7 +112,8 @@ class AnomalyDetector:
             return {
                 "status": "success",
                 "forgery_detected": is_anomaly,
-                "anomaly_score": anomaly_score,  # 0-100, higher = more likely forgery
+                # 0-100, higher = more likely forgery
+                "anomaly_score": anomaly_score,
                 "patterns_found": [
                     "Color inconsistency" if anomaly_score > 60 else None,
                     "Brushwork irregularity" if anomaly_score > 70 else None,
@@ -137,7 +127,7 @@ class AnomalyDetector:
             return self._detect_with_mock(features)
 
     def _detect_with_mock(self, features: List[float]) -> Dict[str, Any]:
-        """Mock forgery detection using statistical analysis"""
+        """Mock forgery detection using statistical analysis."""
         print("  📊 Analyzing patterns with statistical methods")
 
         is_anomaly = self._evaluate_features(features)
@@ -160,12 +150,12 @@ class AnomalyDetector:
         }
 
     def _evaluate_features(self, features: List[float]) -> bool:
-        """Determine if features suggest forgery"""
+        """Determine if features suggest forgery."""
         avg_confidence = sum(features) / len(features) if features else 0.5
         return avg_confidence < 0.7  # Low confidence = possible forgery
 
     def _calculate_anomaly_score(self, features: List[float]) -> float:
-        """Calculate anomaly score 0-100"""
+        """Calculate anomaly score 0-100."""
         if not features:
             return 50
 
@@ -180,8 +170,7 @@ class AnomalyDetector:
     def detect_brush_inconsistency(
         self, vision_tags: List[str]
     ) -> Dict[str, Any]:
-        """
-        Detect brushwork inconsistencies.
+        """Detect brushwork inconsistencies.
 
         Args:
             vision_tags: Tags from Vision API
@@ -203,8 +192,7 @@ class AnomalyDetector:
     def detect_aging_anomaly(
         self, color_data: Dict[str, Any]
     ) -> Dict[str, Any]:
-        """
-        Detect unnatural aging patterns.
+        """Detect unnatural aging patterns.
 
         Args:
             color_data: Color analysis from Vision API
@@ -229,5 +217,5 @@ class AnomalyDetector:
 
 
 def create_anomaly_tool(endpoint: str = None, key: str = None):
-    """Factory function to create AnomalyDetector instance"""
+    """Create AnomalyDetector instance."""
     return AnomalyDetector(endpoint, key)

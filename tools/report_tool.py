@@ -1,18 +1,19 @@
-"""
-Report Generation Tool for artwork authentication
-Creates comprehensive authentication reports
+"""Report Generation Tool for artwork authentication.
+
+Creates comprehensive authentication reports.
 """
 
 import json
+import random
 from datetime import datetime
 from typing import Any
 
 
 class ReportGenerator:
-    """Generates artwork authentication reports"""
+    """Generates artwork authentication reports."""
 
     def __init__(self):
-        """Initialize report generator"""
+        """Initialize report generator."""
         self.report_version = "1.0"
         self.institution = "Quantum Art Authentication Institute"
 
@@ -21,8 +22,7 @@ class ReportGenerator:
         artwork_info: dict[str, Any],
         authentication_result: dict[str, Any],
     ) -> dict[str, Any]:
-        """
-        Generate comprehensive authentication report.
+        """Generate comprehensive authentication report.
 
         Args:
             artwork_info: Basic artwork information (title, artist, etc.)
@@ -138,18 +138,23 @@ class ReportGenerator:
                 "reliability_score": 0.96,
             },
             "disclaimers": [
-                "This analysis is based on available data and advanced AI image analysis.",
+                (
+                    "This analysis is based on available data and "
+                    "advanced AI image analysis."
+                ),
                 "Physical examination recommended for final certification.",
                 "Report valid for insurance and authentication purposes.",
-                "For dispute resolution, independent expert assessment recommended.",
+                (
+                    "For dispute resolution, independent expert "
+                    "assessment recommended."
+                ),
             ],
         }
 
         return report
 
     def export_report_json(self, report: dict[str, Any]) -> str:
-        """
-        Export report as JSON.
+        """Export report as JSON.
 
         Args:
             report: Report dictionary
@@ -160,8 +165,7 @@ class ReportGenerator:
         return json.dumps(report, indent=2, default=str)
 
     def export_report_text(self, report: dict[str, Any]) -> str:
-        """
-        Export report as formatted text.
+        """Export report as formatted text.
 
         Args:
             report: Report dictionary
@@ -199,33 +203,38 @@ class ReportGenerator:
         text += f"Recommendation: {summary.get('recommendation')}\n\n"
 
         scores = report.get("detailed_analysis", {})
+        visual = scores.get("visual_analysis", {})
+        provenance = scores.get("provenance_analysis", {})
+        market = scores.get("market_analysis", {})
+        consistency = scores.get("expert_consistency", {})
         text += "-" * 80 + "\n"
         text += "COMPONENT SCORES\n"
         text += "-" * 80 + "\n"
-        text += f"Visual Analysis: {scores.get('visual_analysis', {}).get('vision_score', 'N/A')}/100\n"
-        text += f"Provenance: {scores.get('provenance_analysis', {}).get('provenance_score', 'N/A')}/100\n"
-        text += f"Market Analysis: {scores.get('market_analysis', {}).get('market_score', 'N/A')}/100\n"
-        text += f"Expert Consistency: {scores.get('expert_consistency', {}).get('consistency_score', 'N/A')}/100\n\n"
+        text += f"Visual Analysis: {visual.get('vision_score', 'N/A')}/100\n"
+        text += (
+            f"Provenance: {provenance.get('provenance_score', 'N/A')}/100\n"
+        )
+        text += f"Market Analysis: {market.get('market_score', 'N/A')}/100\n"
+        text += (
+            "Expert Consistency: "
+            f"{consistency.get('consistency_score', 'N/A')}/100\n\n"
+        )
 
         text += "=" * 80 + "\n"
 
         return text
 
     def _generate_report_id(self) -> str:
-        """Generate unique report ID"""
-        from datetime import datetime
-
+        """Generate unique report ID."""
         timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
         return f"AAA-{timestamp}-001"
 
     def _generate_cert_number(self) -> str:
-        """Generate certification number"""
-        import random
-
+        """Generate certification number."""
         return f"CERT-2026-{random.randint(100000, 999999)}"
 
     def _determine_certification_level(self, score: float) -> str:
-        """Determine certification level based on score"""
+        """Determine certification level based on score."""
         if score >= 90:
             return "PLATINUM - Maximum Confidence"
         elif score >= 75:
@@ -237,5 +246,5 @@ class ReportGenerator:
 
 
 def create_report_generator() -> ReportGenerator:
-    """Factory function to create report generator"""
+    """Create report generator."""
     return ReportGenerator()

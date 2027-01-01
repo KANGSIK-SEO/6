@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""
-미술 감정 에이전트 - 3페이지 파워포인트 생성 스크립트
-"""
+"""미술 감정 에이전트 - 3페이지 파워포인트 생성 스크립트."""
 
 try:
     from pptx import Presentation
@@ -27,13 +25,24 @@ DARK_GRAY = RGBColor(50, 50, 50)
 GREEN = RGBColor(34, 139, 34)
 
 
-def add_title_slide(prs, title, subtitle=""):
-    """제목 슬라이드 추가"""
-    slide = prs.slides.add_slide(prs.slide_layouts[6])  # 빈 레이아웃
-    background = slide.background
-    fill = background.fill
+def _fill_background(slide, color):
+    """슬라이드 배경을 한 가지 색으로 채운다."""
+    fill = slide.background.fill
     fill.solid()
-    fill.fore_color.rgb = BLUE
+    fill.fore_color.rgb = color
+
+
+def _paragraph_at(text_frame, index):
+    """첫 문단은 이미 있는 것을 쓰고, 그다음부터는 새로 추가한다."""
+    if index == 0:
+        return text_frame.paragraphs[0]
+    return text_frame.add_paragraph()
+
+
+def add_title_slide(prs, title, subtitle=""):
+    """제목 슬라이드 추가."""
+    slide = prs.slides.add_slide(prs.slide_layouts[6])  # 빈 레이아웃
+    _fill_background(slide, BLUE)
 
     # 제목
     title_box = slide.shapes.add_textbox(
@@ -65,12 +74,9 @@ def add_title_slide(prs, title, subtitle=""):
 
 
 def add_content_slide(prs, title, content_points):
-    """콘텐츠 슬라이드 추가"""
+    """콘텐츠 슬라이드 추가."""
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    background = slide.background
-    fill = background.fill
-    fill.solid()
-    fill.fore_color.rgb = WHITE
+    _fill_background(slide, WHITE)
 
     # 제목 배경
     title_shape = slide.shapes.add_shape(
@@ -99,21 +105,13 @@ def add_content_slide(prs, title, content_points):
     text_frame.word_wrap = True
 
     for i, point in enumerate(content_points):
-        if i == 0:
-            p = text_frame.paragraphs[0]
-        else:
-            p = text_frame.add_paragraph()
-
+        p = _paragraph_at(text_frame, i)
         p.text = point
         p.font.size = Pt(18)
         p.font.color.rgb = DARK_GRAY
         p.space_before = Pt(6)
         p.space_after = Pt(6)
         p.level = 0
-
-        # 불릿 포인트
-        if point.startswith("•"):
-            p.level = 0
 
     return slide
 
@@ -141,10 +139,7 @@ info_points = [
 ]
 
 for i, point in enumerate(info_points):
-    if i == 0:
-        p = info_frame.paragraphs[0]
-    else:
-        p = info_frame.add_paragraph()
+    p = _paragraph_at(info_frame, i)
     p.text = point
     p.font.size = Pt(14)
     p.font.color.rgb = LIGHT_BLUE
@@ -179,10 +174,7 @@ slide2 = add_content_slide(prs, "✨ 5단계 인증 파이프라인", slide2_con
 # 슬라이드 3: 성능 메트릭 + 설치 방법
 # ============================================================================
 slide3 = prs.slides.add_slide(prs.slide_layouts[6])
-background = slide3.background
-fill = background.fill
-fill.solid()
-fill.fore_color.rgb = WHITE
+_fill_background(slide3, WHITE)
 
 # 제목 배경
 title_shape = slide3.shapes.add_shape(
@@ -235,7 +227,7 @@ for point in metrics:
     if point == "":
         p.text = ""
     else:
-        p.text = f"• {point}" if point.startswith("•") == False else point
+        p.text = point if point.startswith("•") else f"• {point}"
     p.font.size = Pt(14)
     p.font.color.rgb = DARK_GRAY
     p.space_before = Pt(2)
@@ -289,7 +281,10 @@ for point in install_steps:
 # ============================================================================
 # 파워포인트 저장
 # ============================================================================
-output_path = "/Users/kangsikseo/Downloads/art-authentication-agent/Art_Authentication_Presentation.pptx"
+output_path = (
+    "/Users/kangsikseo/Downloads/art-authentication-agent/"
+    "Art_Authentication_Presentation.pptx"
+)
 prs.save(output_path)
 print("✅ 파워포인트 생성 완료!")
 print(f"📁 저장 위치: {output_path}")

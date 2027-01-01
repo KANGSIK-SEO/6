@@ -1,12 +1,10 @@
-"""
-Provenance Data Tool with Azure Cognitive Search Integration
-Searches auction history, museum records, and theft databases
+"""Provenance Data Tool with Azure Cognitive Search Integration.
+
+Searches auction history, museum records, and theft databases.
 """
 
-import json
 import os
-from datetime import datetime
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict
 
 try:
     from azure.core.credentials import AzureKeyCredential
@@ -22,8 +20,7 @@ def create_provenance_tool(
     search_endpoint: str = None,
     search_key: str = None,
 ):
-    """
-    Factory function to create a ProvenanceSearcher instance.
+    """Create a ProvenanceSearcher instance.
 
     Args:
         db_connection: Connection string to provenance database
@@ -37,7 +34,10 @@ def create_provenance_tool(
 
 
 class ProvenanceSearcher:
-    """Searches provenance and auction history for artworks using Azure Cognitive Search"""
+    """Searches provenance and auction history for artworks.
+
+    Uses Azure Cognitive Search, or a small sample database as fallback.
+    """
 
     def __init__(
         self,
@@ -45,8 +45,9 @@ class ProvenanceSearcher:
         search_endpoint: str = None,
         search_key: str = None,
     ):
-        """
-        Initialize provenance searcher with optional Azure Cognitive Search integration.
+        """Initialize provenance searcher.
+
+        Azure Cognitive Search is used only when it is configured.
 
         Args:
             db_connection: Connection string to provenance database
@@ -82,7 +83,7 @@ class ProvenanceSearcher:
         self.sample_database = self._init_sample_database()
 
     def _init_search_clients(self):
-        """Initialize Azure Cognitive Search clients for different indices"""
+        """Initialize Azure Cognitive Search clients for different indices."""
         indices = [
             "art-auction-records",
             "stolen-art-database",
@@ -103,8 +104,7 @@ class ProvenanceSearcher:
     def search_auction_records(
         self, artist: str, title: str, year: int = None
     ) -> Dict[str, Any]:
-        """
-        Search auction records for artwork.
+        """Search auction records for artwork.
 
         Args:
             artist: Artist name
@@ -171,13 +171,11 @@ class ProvenanceSearcher:
     def _search_mock_auction_records(
         self, artist: str, title: str
     ) -> Dict[str, Any]:
-        """Search mock auction database"""
+        """Search mock auction database."""
         print("  📚 Searching mock auction database")
 
         records = []
-        for record_id, record in self.sample_database.get(
-            "auction_records", {}
-        ).items():
+        for record in self.sample_database.get("auction_records", {}).values():
             if (
                 artist.lower() in record.get("artist", "").lower()
                 or title.lower() in record.get("title", "").lower()
@@ -192,8 +190,7 @@ class ProvenanceSearcher:
         }
 
     def search_stolen_art(self, artist: str, title: str) -> Dict[str, Any]:
-        """
-        Search stolen art database (Interpol, FBI).
+        """Search stolen art database (Interpol, FBI).
 
         Args:
             artist: Artist name
@@ -237,7 +234,9 @@ class ProvenanceSearcher:
                         "status": "success",
                         "theft_found": False,
                         "records_found": 0,
-                        "source": "Azure Cognitive Search (Interpol/FBI Database)",
+                        "source": (
+                            "Azure Cognitive Search (Interpol/FBI Database)"
+                        ),
                     }
             except Exception as e:
                 print(f"  ⚠️  Theft search failed: {e}")
@@ -252,8 +251,7 @@ class ProvenanceSearcher:
         }
 
     def search_museum_records(self, artist: str, title: str) -> Dict[str, Any]:
-        """
-        Search museum collections (MoMA, Louvre, Metropolitan, etc).
+        """Search museum collections (MoMA, Louvre, Metropolitan, etc).
 
         Args:
             artist: Artist name
@@ -310,7 +308,7 @@ class ProvenanceSearcher:
     def _search_mock_museum_records(
         self, artist: str, title: str
     ) -> Dict[str, Any]:
-        """Search mock museum database"""
+        """Search mock museum database."""
         print("  📚 Searching mock museum database")
 
         records = self.sample_database.get("museum_records", {})
@@ -333,8 +331,7 @@ class ProvenanceSearcher:
         }
 
     def get_ownership_history(self, artwork_id: str) -> Dict[str, Any]:
-        """
-        Get complete ownership history for an artwork.
+        """Get complete ownership history for an artwork.
 
         Args:
             artwork_id: Unique artwork identifier
@@ -360,7 +357,7 @@ class ProvenanceSearcher:
         }
 
     def _init_sample_database(self) -> dict[str, Any]:
-        """Initialize sample provenance database for fallback"""
+        """Initialize sample provenance database for fallback."""
         return {
             "auction_records": {
                 "auction_1": {

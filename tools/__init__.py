@@ -1,6 +1,6 @@
-"""
-Art Authentication Tools Package
-Contains all tool implementations for artwork authentication
+"""Art Authentication Tools Package.
+
+Contains all tool implementations for artwork authentication.
 """
 
 from .analysis_tool import AuthenticationAnalyzer, create_analyzer

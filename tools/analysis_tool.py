@@ -1,17 +1,16 @@
-"""
-Authentication Analysis Tool for artwork verification
-Calculates authentication score based on multiple factors
+"""Authentication Analysis Tool for artwork verification.
+
+Calculates authentication score based on multiple factors.
 """
 
-import math
 from typing import Any
 
 
 class AuthenticationAnalyzer:
-    """Calculates artwork authentication score"""
+    """Calculates artwork authentication score."""
 
     def __init__(self):
-        """Initialize authentication analyzer"""
+        """Initialize authentication analyzer."""
         self.weights = {
             "vision_analysis": 0.35,
             "provenance_verification": 0.40,
@@ -25,8 +24,7 @@ class AuthenticationAnalyzer:
         provenance_results: dict[str, Any],
         market_data: dict[str, Any] = None,
     ) -> dict[str, Any]:
-        """
-        Calculate comprehensive authentication score.
+        """Calculate comprehensive authentication score.
 
         Args:
             vision_results: Results from vision analysis
@@ -78,7 +76,7 @@ class AuthenticationAnalyzer:
         }
 
     def _calculate_vision_score(self, vision_results: dict[str, Any]) -> float:
-        """Calculate vision analysis component score"""
+        """Calculate vision analysis component score."""
         if not vision_results:
             return 0.0
 
@@ -116,7 +114,7 @@ class AuthenticationAnalyzer:
     def _calculate_provenance_score(
         self, provenance_results: dict[str, Any]
     ) -> float:
-        """Calculate provenance verification component score"""
+        """Calculate provenance verification component score."""
         if not provenance_results:
             return 0.0
 
@@ -124,18 +122,15 @@ class AuthenticationAnalyzer:
         theft_check = provenance_results.get("theft_status", {})
         if not isinstance(theft_check, dict):
             theft_check = {}
-        theft_status = (
-            theft_check.get("status", "clear")
-            if isinstance(theft_check, dict)
-            else "clear"
-        )
+        theft_status = theft_check.get("status", "clear")
 
         base_score = 95.0 if theft_status == "clear" else 15.0
 
         # Chain completeness
+        # 20 points per verified owner
         chain_completeness = (
             provenance_results.get("provenance_chain_length", 3) * 20
-        )  # 20 points per verified owner
+        )
         chain_completeness = min(100, chain_completeness)
 
         # Verification status
@@ -155,7 +150,7 @@ class AuthenticationAnalyzer:
     def _calculate_market_score(
         self, market_data: dict[str, Any] = None
     ) -> float:
-        """Calculate market indicators component score"""
+        """Calculate market indicators component score."""
         if not market_data:
             return 75.0  # Default neutral score
 
@@ -181,10 +176,11 @@ class AuthenticationAnalyzer:
         vision_results: dict[str, Any],
         provenance_results: dict[str, Any],
     ) -> float:
-        """Calculate consistency between vision and provenance results"""
+        """Calculate consistency between vision and provenance results."""
         # Check if both analyses point to same conclusion
+        # A missing "detected" key does not count as consistent
         vision_consistent = (
-            vision_results.get("anomalies", {}).get("detected") == False
+            vision_results.get("anomalies", {}).get("detected") is False
         )
         provenance_verified = (
             "verified"
@@ -199,7 +195,7 @@ class AuthenticationAnalyzer:
             return 45.0
 
     def _determine_confidence(self, score: float) -> str:
-        """Determine confidence level based on score"""
+        """Determine confidence level based on score."""
         if score >= 90:
             return "very_high"
         elif score >= 75:
@@ -212,11 +208,17 @@ class AuthenticationAnalyzer:
             return "very_low"
 
     def _generate_verdict(self, score: float) -> str:
-        """Generate authentication verdict"""
+        """Generate authentication verdict."""
         if score >= 85:
-            return "AUTHENTICATED - Works appear to be original with high confidence"
+            return (
+                "AUTHENTICATED - Works appear to be "
+                "original with high confidence"
+            )
         elif score >= 70:
-            return "LIKELY AUTHENTIC - Strong evidence of authenticity with minor uncertainties"
+            return (
+                "LIKELY AUTHENTIC - Strong evidence of authenticity "
+                "with minor uncertainties"
+            )
         elif score >= 55:
             return "UNCERTAIN - Further investigation recommended"
         elif score >= 40:
@@ -230,7 +232,7 @@ class AuthenticationAnalyzer:
         provenance_results: dict[str, Any],
         overall_score: float,
     ) -> dict[str, Any]:
-        """Generate detailed risk assessment"""
+        """Generate detailed risk assessment."""
         risks = []
 
         if vision_results.get("anomalies", {}).get("detected"):
@@ -252,7 +254,9 @@ class AuthenticationAnalyzer:
                 {
                     "risk_type": "incomplete_provenance",
                     "severity": "medium",
-                    "details": f"Only {provenance_chain} owners verified in chain",
+                    "details": (
+                        f"Only {provenance_chain} owners verified in chain"
+                    ),
                 }
             )
 
@@ -267,15 +271,18 @@ class AuthenticationAnalyzer:
         }
 
     def _generate_recommendation(self, score: float, confidence: str) -> str:
-        """Generate expert recommendation"""
+        """Generate expert recommendation."""
         if score >= 85 and confidence in ["very_high", "high"]:
             return "RECOMMEND FOR ACQUISITION - Proceed with confidence"
         elif score >= 70 and confidence in ["high", "moderate"]:
             return "RECOMMEND WITH CAUTION - Obtain additional expert opinions"
         else:
-            return "RECOMMEND FURTHER DUE DILIGENCE - Request independent certification"
+            return (
+                "RECOMMEND FURTHER DUE DILIGENCE - Request "
+                "independent certification"
+            )
 
 
 def create_analyzer() -> AuthenticationAnalyzer:
-    """Factory function to create authentication analyzer"""
+    """Create authentication analyzer."""
     return AuthenticationAnalyzer()

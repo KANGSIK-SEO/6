@@ -127,7 +127,7 @@ def _date_from_url(url):
 
 
 def _local(tag):
-    """Return the lower-cased local name of an XML tag, dropping any namespace."""
+    """Return the lower-cased tag name without its XML namespace."""
     return tag.rsplit("}", 1)[-1].lower()
 
 
@@ -206,6 +206,11 @@ def fetch_feed(feed, timeout, session):
     return articles, None
 
 
+def _published_or_oldest(article):
+    """Sort key: the publication date, or the oldest date if unknown."""
+    return article["published"] or datetime.min.replace(tzinfo=timezone.utc)
+
+
 def crawl(feeds, days=7, limit_per_feed=0, timeout=20, workers=8):
     """Crawl every feed concurrently and return (articles, errors)."""
     cutoff = (
@@ -228,22 +233,18 @@ def crawl(feeds, days=7, limit_per_feed=0, timeout=20, workers=8):
                 continue
 
             # newest first; entries without a date sink to the bottom
-            articles.sort(
-                key=lambda a: (
-                    a["published"] or datetime.min.replace(tzinfo=timezone.utc)
-                ),
-                reverse=True,
-            )
+            articles.sort(key=_published_or_oldest, reverse=True)
             kept = []
             for art in articles:
-                if cutoff:
-                    # When a date window is active, only keep posts we can
-                    # confirm fall inside it. Undated posts (feeds that omit
-                    # per-item dates and have no dated permalink) can't be
-                    # confirmed recent, so they are dropped here; run with
-                    # --days 0 to browse everything regardless of date.
-                    if art["published"] is None or art["published"] < cutoff:
-                        continue
+                # When a date window is active, only keep posts we can
+                # confirm fall inside it. Undated posts (feeds that omit
+                # per-item dates and have no dated permalink) can't be
+                # confirmed recent, so they are dropped here; run with
+                # --days 0 to browse everything regardless of date.
+                if cutoff and (
+                    art["published"] is None or art["published"] < cutoff
+                ):
+                    continue
                 kept.append(art)
                 if limit_per_feed and len(kept) >= limit_per_feed:
                     break
@@ -259,12 +260,7 @@ def crawl(feeds, days=7, limit_per_feed=0, timeout=20, workers=8):
         seen.add(key)
         deduped.append(art)
 
-    deduped.sort(
-        key=lambda a: (
-            a["published"] or datetime.min.replace(tzinfo=timezone.utc)
-        ),
-        reverse=True,
-    )
+    deduped.sort(key=_published_or_oldest, reverse=True)
     return deduped, errors
 
 
@@ -272,10 +268,12 @@ def crawl(feeds, days=7, limit_per_feed=0, timeout=20, workers=8):
 # Output formatting
 # --------------------------------------------------------------------------- #
 def _fmt_date(dt):
+    """Format a date as YYYY-MM-DD, or dashes when it is unknown."""
     return dt.strftime("%Y-%m-%d") if dt else "----------"
 
 
 def to_console(articles, errors):
+    """Render the articles and feed errors as plain text."""
     lines = []
     for art in articles:
         lines.append(
@@ -293,6 +291,7 @@ def to_console(articles, errors):
 
 
 def to_markdown(articles, errors):
+    """Render a Markdown digest grouped by region and company."""
     lines = [f"# Tech Blog Digest ({datetime.now().strftime('%Y-%m-%d')})", ""]
     lines.append(
         f"_{len(articles)} article(s)_",
@@ -320,6 +319,7 @@ def to_markdown(articles, errors):
 
 
 def to_json(articles, errors):
+    """Render the articles and feed errors as a JSON string."""
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "count": len(articles),
@@ -346,6 +346,7 @@ def to_json(articles, errors):
 # CLI
 # --------------------------------------------------------------------------- #
 def build_parser():
+    """Build the command-line argument parser."""
     p = argparse.ArgumentParser(
         description="Crawl latest blog articles from Silicon Valley and "
         "Chinese tech companies.",
@@ -405,6 +406,7 @@ def build_parser():
 
 
 def main(argv=None):
+    """Run the CLI: pick feeds, crawl them, then print or save the result."""
     args = build_parser().parse_args(argv)
 
     feeds = filter_feeds(

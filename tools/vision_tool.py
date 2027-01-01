@@ -1,10 +1,8 @@
-"""
-Azure Vision Tool for artwork image analysis
-Analyzes physical characteristics of artwork for authentication
+"""Azure Vision Tool for artwork image analysis.
+
+Analyzes physical characteristics of artwork for authentication.
 """
 
-import base64
-import json
 import os
 import tempfile
 from pathlib import Path
@@ -20,12 +18,62 @@ except ImportError:
     HAS_PIL = False
 
 
+def _convert_to_jpeg(image_source: str) -> bytes:
+    """Return the image re-encoded as JPEG bytes."""
+    img = Image.open(image_source)
+    # Convert to RGB if needed (for AVIF/PNG with alpha)
+    if img.mode in ("RGBA", "LA", "P"):
+        rgb_img = Image.new("RGB", img.size, (255, 255, 255))
+        rgb_img.paste(
+            img, mask=img.split()[-1] if img.mode == "RGBA" else None
+        )
+        img = rgb_img
+
+    # Save to temporary JPEG
+    with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tmp:
+        img.save(tmp.name, "JPEG", quality=95)
+        tmp_path = tmp.name
+
+    with open(tmp_path, "rb") as f:
+        jpeg_bytes = f.read()
+    os.unlink(tmp_path)
+    return jpeg_bytes
+
+
+def _read_local_image(image_source: str) -> bytes:
+    """Read a local image, converting it to JPEG when possible."""
+    print(f"  📁 Reading local file: {image_source}")
+    try:
+        with open(image_source, "rb") as f:
+            image_bytes = f.read()
+    except FileNotFoundError as e:
+        raise ValueError(f"Image file not found: {image_source}") from e
+
+    # Convert non-JPEG formats to JPEG for Azure Vision API compatibility
+    ext = Path(image_source).suffix.lower()
+    if ext not in (".jpg", ".jpeg"):
+        if HAS_PIL:
+            print(f"  🔄 Converting {ext} to JPEG for API compatibility...")
+            try:
+                image_bytes = _convert_to_jpeg(image_source)
+                print(f"  ✓ Converted to JPEG ({len(image_bytes)} bytes)")
+            except Exception as e:
+                print(f"  ⚠️  Conversion failed, trying with original: {e}")
+        else:
+            print(
+                f"  ⚠️  Pillow not available for {ext} "
+                "conversion, trying with original format..."
+            )
+
+    print(f"  ✓ Loaded {len(image_bytes)} bytes")
+    return image_bytes
+
+
 class VisionAnalyzer:
-    """Analyzes artwork images for physical characteristics"""
+    """Analyzes artwork images for physical characteristics."""
 
     def __init__(self, endpoint: str = None, key: str = None):
-        """
-        Initialize vision analyzer.
+        """Initialize vision analyzer.
 
         Args:
             endpoint: Azure Vision endpoint URL
@@ -37,8 +85,7 @@ class VisionAnalyzer:
         self.client = httpx.Client() if self.has_credentials else None
 
     def analyze_artwork(self, image_source: str) -> dict[str, Any]:
-        """
-        Analyze artwork image for authentication features.
+        """Analyze artwork image for authentication features.
 
         Args:
             image_source: URL or file path of artwork image
@@ -80,7 +127,7 @@ class VisionAnalyzer:
     def _call_azure_vision_api(
         self, image_source: str, is_local_file: bool = False
     ) -> dict[str, Any]:
-        """Call actual Azure Vision API"""
+        """Call actual Azure Vision API."""
         if not self.endpoint or not self.key:
             raise ValueError("Azure Vision credentials not configured")
 
@@ -95,63 +142,8 @@ class VisionAnalyzer:
         params = {"visualFeatures": "color,objects,tags,description"}
 
         # Prepare image data
-        image_bytes = None
         if is_local_file:
-            print(f"  📁 Reading local file: {image_source}")
-            try:
-                # Load image file
-                with open(image_source, "rb") as f:
-                    image_bytes = f.read()
-
-                ext = Path(image_source).suffix.lower()
-
-                # Convert non-JPEG formats to JPEG for Azure Vision API compatibility
-                if ext != ".jpg" and ext != ".jpeg":
-                    if HAS_PIL:
-                        print(
-                            f"  🔄 Converting {ext} to JPEG for API compatibility..."
-                        )
-                        try:
-                            # Use PIL to convert to JPEG
-                            img = Image.open(image_source)
-                            # Convert to RGB if needed (for AVIF/PNG with alpha)
-                            if img.mode in ("RGBA", "LA", "P"):
-                                rgb_img = Image.new(
-                                    "RGB", img.size, (255, 255, 255)
-                                )
-                                rgb_img.paste(
-                                    img,
-                                    mask=img.split()[-1]
-                                    if img.mode == "RGBA"
-                                    else None,
-                                )
-                                img = rgb_img
-
-                            # Save to temporary JPEG
-                            with tempfile.NamedTemporaryFile(
-                                suffix=".jpg", delete=False
-                            ) as tmp:
-                                img.save(tmp.name, "JPEG", quality=95)
-                                tmp_path = tmp.name
-
-                            with open(tmp_path, "rb") as f:
-                                image_bytes = f.read()
-                            os.unlink(tmp_path)
-                            print(
-                                f"  ✓ Converted to JPEG ({len(image_bytes)} bytes)"
-                            )
-                        except Exception as e:
-                            print(
-                                f"  ⚠️  Conversion failed, trying with original: {e}"
-                            )
-                    else:
-                        print(
-                            f"  ⚠️  Pillow not available for {ext} conversion, trying with original format..."
-                        )
-
-                print(f"  ✓ Loaded {len(image_bytes)} bytes")
-            except FileNotFoundError:
-                raise ValueError(f"Image file not found: {image_source}")
+            image_bytes = _read_local_image(image_source)
 
             # Send as binary data
             headers["Content-Type"] = "application/octet-stream"
@@ -187,7 +179,7 @@ class VisionAnalyzer:
     def _transform_api_response(
         self, api_result: dict, image_source: str
     ) -> dict[str, Any]:
-        """Transform Azure Vision API response to our format"""
+        """Transform Azure Vision API response to our format."""
         return {
             "image_id": image_source.split("/")[-1],
             "color_analysis": {
@@ -239,7 +231,7 @@ class VisionAnalyzer:
         }
 
     def _get_mock_analysis(self, image_source: str) -> dict[str, Any]:
-        """Return mock analysis data for simulation"""
+        """Return mock analysis data for simulation."""
         print("  📊 Simulation mode: generating mock analysis")
 
         return {
@@ -289,5 +281,5 @@ class VisionAnalyzer:
 def create_vision_tool(
     endpoint: str = None, key: str = None
 ) -> VisionAnalyzer:
-    """Factory function to create and configure vision analyzer"""
+    """Create and configure vision analyzer."""
     return VisionAnalyzer(endpoint, key)

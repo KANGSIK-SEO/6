@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""
-Validation script for Azure Art Authentication Agent configuration
-Checks .env file and Azure connectivity
+"""Validation script for Azure Art Authentication Agent configuration.
+
+Checks .env file and Azure connectivity.
 """
 
 import os
@@ -10,90 +10,89 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+SAMPLE_IMAGE_URL = (
+    "https://upload.wikimedia.org/wikipedia/commons/6/6d/"
+    "Good_Food_Display_-_NCI_Visuals_Online.jpg"
+)
 
-def validate_env():
-    """Validate environment configuration"""
-    print("\n" + "=" * 80)
-    print("🔍 ART AUTHENTICATION AGENT - ENV VALIDATION")
-    print("=" * 80 + "\n")
 
-    # Load .env file
-    env_path = Path(".env")
-    if not env_path.exists():
-        print("❌ .env file not found!")
-        return False
-
-    print(f"✅ .env file found at: {env_path.absolute()}")
-
-    # Load environment variables
-    load_dotenv()
-
-    # Check Azure Vision configuration
+def _print_section(title):
+    """Print a section title between two lines."""
     print("\n" + "-" * 80)
-    print("📸 AZURE VISION CONFIGURATION")
+    print(title)
     print("-" * 80)
 
-    vision_endpoint = os.getenv("AZURE_VISION_ENDPOINT")
-    vision_key = os.getenv("AZURE_VISION_KEY")
 
-    if vision_endpoint:
-        print(f"✅ AZURE_VISION_ENDPOINT: {vision_endpoint}")
-    else:
+def _mask(key):
+    """Show only the first and last 10 characters of a key."""
+    return key[:10] + "***" + key[-10:]
+
+
+def _check_vision_settings(endpoint, key):
+    """Report the Azure Vision settings; return False if one is missing."""
+    if not endpoint:
         print("❌ AZURE_VISION_ENDPOINT: NOT SET")
         return False
+    print(f"✅ AZURE_VISION_ENDPOINT: {endpoint}")
 
-    if vision_key:
-        masked_key = vision_key[:10] + "***" + vision_key[-10:]
-        print(f"✅ AZURE_VISION_KEY: {masked_key}")
-    else:
+    if not key:
         print("❌ AZURE_VISION_KEY: NOT SET")
         return False
+    print(f"✅ AZURE_VISION_KEY: {_mask(key)}")
+    return True
 
-    # Check region
-    region = os.getenv("AZURE_REGION", "eastus")
-    print(f"✅ AZURE_REGION: {region}")
 
-    # Check Foundry configuration (optional)
-    print("\n" + "-" * 80)
-    print("🤖 MICROSOFT FOUNDRY CONFIGURATION (Optional)")
-    print("-" * 80)
+def _report_foundry_settings():
+    """Report the optional Microsoft Foundry settings."""
+    endpoint = os.getenv("FOUNDRY_PROJECT_ENDPOINT")
+    key = os.getenv("FOUNDRY_API_KEY")
 
-    foundry_endpoint = os.getenv("FOUNDRY_PROJECT_ENDPOINT")
-    foundry_key = os.getenv("FOUNDRY_API_KEY")
-
-    if foundry_endpoint and foundry_key:
-        print(f"✅ FOUNDRY_PROJECT_ENDPOINT: {foundry_endpoint}")
-        masked_foundry_key = foundry_key[:10] + "***" + foundry_key[-10:]
-        print(f"✅ FOUNDRY_API_KEY: {masked_foundry_key}")
+    if endpoint and key:
+        print(f"✅ FOUNDRY_PROJECT_ENDPOINT: {endpoint}")
+        print(f"✅ FOUNDRY_API_KEY: {_mask(key)}")
         print("🎯 Foundry is configured - LLM expert opinions will be enabled")
     else:
         print("⚠️  Foundry not fully configured (optional)")
         print("   → Expert opinion generation will use simulation mode")
 
-    # Test Azure Connection
-    print("\n" + "-" * 80)
-    print("🔗 TESTING AZURE CONNECTIVITY")
-    print("-" * 80)
 
+def _report_response(response):
+    """Explain the API response; return True only for status 200."""
+    if response.status_code == 200:
+        print("✅ Azure Vision API is RESPONDING")
+        result = response.json()
+        print(f"  Response: {result.get('colors', 'Data received')}")
+        print("  Connection status: SUCCESS ✓")
+        return True
+    if response.status_code == 401:
+        print("❌ Authentication failed - invalid API key")
+        print(f"   Status: {response.status_code}")
+        print("   Check AZURE_VISION_KEY is correct")
+    elif response.status_code == 404:
+        print("❌ Endpoint not found")
+        print(f"   Status: {response.status_code}")
+        print("   Check AZURE_VISION_ENDPOINT is correct")
+    else:
+        print(f"❌ Unexpected response: {response.status_code}")
+        print(f"   Body: {response.text[:200]}")
+    return False
+
+
+def _test_vision_api(endpoint, key):
+    """Send one sample image to Azure Vision and report the outcome."""
     try:
         import httpx
 
         headers = {
-            "Ocp-Apim-Subscription-Key": vision_key,
+            "Ocp-Apim-Subscription-Key": key,
             "Content-Type": "application/json",
         }
 
         # Use Azure Vision Analyze endpoint
-        url = f"{vision_endpoint.rstrip('/')}/vision/v3.2/analyze"
+        url = f"{endpoint.rstrip('/')}/vision/v3.2/analyze"
 
         # Test with correct visual features for v3.2
-        test_params = {
-            "visualFeatures": "color,objects,tags,description",
-        }
-
-        test_data = {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Good_Food_Display_-_NCI_Visuals_Online.jpg"
-        }
+        params = {"visualFeatures": "color,objects,tags,description"}
 
         print(f"📡 Attempting connection to: {url}")
         print("   Testing with sample image URL...")
@@ -101,35 +100,47 @@ def validate_env():
         with httpx.Client() as client:
             response = client.post(
                 url,
-                json=test_data,
+                json={"url": SAMPLE_IMAGE_URL},
                 headers=headers,
-                params=test_params,
+                params=params,
                 timeout=10,
             )
-
-            if response.status_code == 200:
-                print("✅ Azure Vision API is RESPONDING")
-                result = response.json()
-                print(f"  Response: {result.get('colors', 'Data received')}")
-                print("  Connection status: SUCCESS ✓")
-            elif response.status_code == 401:
-                print("❌ Authentication failed - invalid API key")
-                print(f"   Status: {response.status_code}")
-                print("   Check AZURE_VISION_KEY is correct")
-                return False
-            elif response.status_code == 404:
-                print("❌ Endpoint not found")
-                print(f"   Status: {response.status_code}")
-                print("   Check AZURE_VISION_ENDPOINT is correct")
-                return False
-            else:
-                print(f"❌ Unexpected response: {response.status_code}")
-                print(f"   Body: {response.text[:200]}")
-                return False
+            return _report_response(response)
 
     except Exception as e:
         print(f"❌ Connection test failed: {e}")
         print("   This could be due to network issues or invalid endpoint")
+        return False
+
+
+def validate_env():
+    """Validate environment configuration."""
+    print("\n" + "=" * 80)
+    print("🔍 ART AUTHENTICATION AGENT - ENV VALIDATION")
+    print("=" * 80 + "\n")
+
+    env_path = Path(".env")
+    if not env_path.exists():
+        print("❌ .env file not found!")
+        return False
+
+    print(f"✅ .env file found at: {env_path.absolute()}")
+    load_dotenv()
+
+    _print_section("📸 AZURE VISION CONFIGURATION")
+    vision_endpoint = os.getenv("AZURE_VISION_ENDPOINT")
+    vision_key = os.getenv("AZURE_VISION_KEY")
+    if not _check_vision_settings(vision_endpoint, vision_key):
+        return False
+
+    region = os.getenv("AZURE_REGION", "eastus")
+    print(f"✅ AZURE_REGION: {region}")
+
+    _print_section("🤖 MICROSOFT FOUNDRY CONFIGURATION (Optional)")
+    _report_foundry_settings()
+
+    _print_section("🔗 TESTING AZURE CONNECTIVITY")
+    if not _test_vision_api(vision_endpoint, vision_key):
         return False
 
     # Summary

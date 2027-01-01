@@ -1,19 +1,16 @@
-"""
-Provenance Data Tool for artwork authentication
-Searches and retrieves auction history and ownership records
+"""Provenance Data Tool for artwork authentication.
+
+Searches and retrieves auction history and ownership records.
 """
 
-import json
-from datetime import datetime
 from typing import Any
 
 
 class ProvenanceSearcher:
-    """Searches provenance and auction history for artworks"""
+    """Searches provenance and auction history for artworks."""
 
     def __init__(self, db_connection: str = None):
-        """
-        Initialize provenance searcher.
+        """Initialize provenance searcher.
 
         Args:
             db_connection: Connection string to provenance database
@@ -23,7 +20,7 @@ class ProvenanceSearcher:
         self.sample_database = self._init_sample_database()
 
     def _init_sample_database(self) -> dict[str, Any]:
-        """Initialize sample provenance database"""
+        """Initialize sample provenance database."""
         return {
             "auction_records": {
                 "auction_1": {
@@ -82,8 +79,7 @@ class ProvenanceSearcher:
     def search_auction_records(
         self, artist: str, title: str
     ) -> dict[str, Any]:
-        """
-        Search auction records for artwork.
+        """Search auction records for artwork.
 
         Args:
             artist: Artist name
@@ -118,8 +114,7 @@ class ProvenanceSearcher:
         }
 
     def search_ownership_history(self, artwork_id: str) -> dict[str, Any]:
-        """
-        Search complete ownership history (provenance chain).
+        """Search complete ownership history (provenance chain).
 
         Args:
             artwork_id: Unique artwork identifier
@@ -142,8 +137,7 @@ class ProvenanceSearcher:
         }
 
     def check_theft_database(self, artwork_id: str) -> dict[str, Any]:
-        """
-        Check if artwork is in theft/stolen database.
+        """Check if artwork is in theft/stolen database.
 
         Args:
             artwork_id: Unique artwork identifier
@@ -162,5 +156,5 @@ class ProvenanceSearcher:
 
 
 def create_provenance_tool(db_connection: str = None) -> ProvenanceSearcher:
-    """Factory function to create and configure provenance searcher"""
+    """Create and configure provenance searcher."""
     return ProvenanceSearcher(db_connection)

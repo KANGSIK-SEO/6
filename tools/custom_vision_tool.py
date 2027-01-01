@@ -1,13 +1,10 @@
-"""
-Custom Vision Tool - Artist Style Classification
-Uses Azure Custom Vision to identify and classify artwork styles
+"""Custom Vision Tool - Artist Style Classification.
+
+Uses Azure Custom Vision to identify and classify artwork styles.
 """
 
-import json
 import os
 from typing import Any, Dict, List
-
-import httpx
 
 try:
     from azure.cognitiveservices.vision.customvision.prediction import (
@@ -21,13 +18,12 @@ except ImportError:
 
 
 class ArtistStyleClassifier:
-    """Classifies artwork based on learned artist styles"""
+    """Classifies artwork based on learned artist styles."""
 
     def __init__(
         self, endpoint: str = None, key: str = None, project_id: str = None
     ):
-        """
-        Initialize Custom Vision for artist style classification.
+        """Initialize Custom Vision for artist style classification.
 
         Args:
             endpoint: Azure Custom Vision endpoint
@@ -60,8 +56,7 @@ class ArtistStyleClassifier:
     def classify_artist_style(
         self, image_source: str, known_artists: List[str] = None
     ) -> Dict[str, Any]:
-        """
-        Classify artwork based on artist style.
+        """Classify artwork based on artist style.
 
         Args:
             image_source: Path or URL to artwork image
@@ -80,12 +75,12 @@ class ArtistStyleClassifier:
     def _classify_with_azure(
         self, image_source: str, known_artists: List[str]
     ) -> Dict[str, Any]:
-        """Use Azure Custom Vision for classification"""
+        """Use Azure Custom Vision for classification."""
         try:
             print("  📡 Analyzing with Azure Custom Vision")
 
             # In production, would load image and call:
-            # results = self.client.classify_image(self.project_id, "Iteration1", file)
+            # self.client.classify_image(self.project_id, "Iteration1", file)
 
             # Mock response for demonstration
             classifications = {
@@ -110,7 +105,7 @@ class ArtistStyleClassifier:
     def _classify_with_mock(
         self, known_artists: List[str] = None
     ) -> Dict[str, Any]:
-        """Mock artist style classification"""
+        """Mock artist style classification."""
         print("  🎨 Classifying with standard patterns")
 
         if known_artists is None:
@@ -136,8 +131,7 @@ class ArtistStyleClassifier:
         }
 
     def get_style_characteristics(self, artist_name: str) -> Dict[str, Any]:
-        """
-        Get known characteristics of an artist's style.
+        """Get known characteristics of an artist's style.
 
         Args:
             artist_name: Name of the artist
@@ -203,14 +197,16 @@ class ArtistStyleClassifier:
             return {
                 "status": "unknown_artist",
                 "artist": artist_name,
-                "note": f"No profile for {artist_name}. Consider adding training data.",
+                "note": (
+                    f"No profile for {artist_name}. Consider "
+                    "adding training data."
+                ),
             }
 
     def train_custom_model(
         self, artist_name: str, image_paths: List[str]
     ) -> Dict[str, Any]:
-        """
-        Train a custom model for a specific artist.
+        """Train a custom model for a specific artist.
 
         Args:
             artist_name: Name of the artist
@@ -227,14 +223,18 @@ class ArtistStyleClassifier:
                 "required": 30,
                 "provided": len(image_paths),
                 "message": f"Need at least 30 images. Got {len(image_paths)}.",
-                "recommendation": "Collect more artwork samples for accurate classification.",
+                "recommendation": (
+                    "Collect more artwork samples for accurate classification."
+                ),
             }
 
         return {
             "status": "training_ready",
             "artist": artist_name,
             "images_provided": len(image_paths),
-            "next_step": "Use Azure Custom Vision portal to upload and train model",
+            "next_step": (
+                "Use Azure Custom Vision portal to upload and train model"
+            ),
             "estimated_time": "5-10 minutes",
             "model_benefits": [
                 "High accuracy artist identification",
@@ -246,8 +246,7 @@ class ArtistStyleClassifier:
     def compare_styles(
         self, artwork_classification: Dict[str, Any], known_artist: str
     ) -> Dict[str, Any]:
-        """
-        Compare classified style with known artist.
+        """Compare classified style with known artist.
 
         Args:
             artwork_classification: Classification results for the artwork
@@ -273,7 +272,7 @@ class ArtistStyleClassifier:
         }
 
     def _interpret_match(self, score: float) -> str:
-        """Interpret style match confidence score"""
+        """Interpret style match confidence score."""
         if score > 0.90:
             return "Strong match - Very likely this artist"
         elif score > 0.80:
@@ -289,5 +288,5 @@ class ArtistStyleClassifier:
 def create_custom_vision_tool(
     endpoint: str = None, key: str = None, project_id: str = None
 ):
-    """Factory function to create ArtistStyleClassifier instance"""
+    """Create ArtistStyleClassifier instance."""
     return ArtistStyleClassifier(endpoint, key, project_id)

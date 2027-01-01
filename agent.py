@@ -1,12 +1,10 @@
-"""
-Art Authentication Agent
-Main agent implementation using Microsoft Agent Framework
-Authenticates artworks by analyzing images and provenance
+"""Art Authentication Agent.
+
+Main agent implementation using Microsoft Agent Framework.
+Authenticates artworks by analyzing images and provenance.
 """
 
-import json
 import os
-import sys
 from typing import Any
 
 from dotenv import load_dotenv
@@ -16,10 +14,15 @@ try:
     # Try importing from installed packages
     try:
         from agent_framework_azure_ai import AzureAIChatClient
-        from agent_framework_core import Agent, MessageContent
+        from agent_framework_core import (  # noqa: F401  # availability check
+            Agent,
+            MessageContent,
+        )
     except ImportError:
         # Fallback: use imports from installed packages
-        from azure_ai_agents import AzureAIChatClient
+        from azure_ai_agents import (  # noqa: F401  # availability check
+            AzureAIChatClient,
+        )
 
         print("⚠ Using Azure AI Agents SDK instead of full Agent Framework")
 except ImportError as e:
@@ -41,10 +44,10 @@ load_dotenv()
 
 
 class ArtAuthenticationAgent:
-    """Main agent for artwork authentication"""
+    """Main agent for artwork authentication."""
 
     def __init__(self):
-        """Initialize the art authentication agent"""
+        """Initialize the art authentication agent."""
         self.vision_tool = create_vision_tool(
             endpoint=os.getenv("AZURE_VISION_ENDPOINT"),
             key=os.getenv("AZURE_VISION_KEY"),
@@ -68,7 +71,7 @@ class ArtAuthenticationAgent:
         self._initialize_agent_client()
 
     def _initialize_agent_client(self):
-        """Initialize Azure AI Chat Client for Agent Framework"""
+        """Initialize Azure AI Chat Client for Agent Framework."""
         try:
             # Try to initialize Foundry client
             from azure_ai_agents import AzureAIChatClient
@@ -94,14 +97,14 @@ class ArtAuthenticationAgent:
         title: str,
         artwork_metadata: dict[str, Any] = None,
     ) -> dict[str, Any]:
-        """
-        Authenticate a piece of artwork.
+        """Authenticate a piece of artwork.
 
         Args:
             image_source: URL or filepath of artwork image
             artist: Artist name
             title: Artwork title
-            artwork_metadata: Optional metadata (period, medium, dimensions, etc.)
+            artwork_metadata: Optional metadata (period, medium,
+                dimensions, etc.)
 
         Returns:
             Complete authentication report
@@ -116,7 +119,8 @@ class ArtAuthenticationAgent:
         print("   ✓ Vision analysis complete")
         print(f"   - Confidence: {vision_results.get('confidence_level')}")
         print(
-            f"   - Anomalies detected: {vision_results.get('anomalies', {}).get('detected', False)}"
+            "   - Anomalies detected: "
+            f"{vision_results.get('anomalies', {}).get('detected', False)}"
         )
 
         # Step 1b: Advanced Analysis - Anomaly Detection (Forgery Detection)
@@ -129,7 +133,8 @@ class ArtAuthenticationAgent:
             f"   - Anomaly Score: {anomaly_results.get('anomaly_score')}/100"
         )
         print(
-            f"   - Forgery Risk: {'HIGH' if anomaly_results.get('forgery_detected') else 'LOW'}"
+            "   - Forgery Risk: "
+            f"{'HIGH' if anomaly_results.get('forgery_detected') else 'LOW'}"
         )
 
         # Step 1c: Advanced Analysis - Artist Style Classification
@@ -139,11 +144,13 @@ class ArtAuthenticationAgent:
         )
         print("   ✓ Style classification complete")
         print(
-            f"   - Primary Match: {style_results.get('primary_artist')} ({style_results.get('confidence'):.0%})"
+            f"   - Primary Match: {style_results.get('primary_artist')} "
+            f"({style_results.get('confidence'):.0%})"
         )
         if style_results.get("similar_artists"):
             print(
-                f"   - Similar to: {', '.join(style_results.get('similar_artists', []))}"
+                "   - Similar to: "
+                f"{', '.join(style_results.get('similar_artists', []))}"
             )
 
         # Step 2: Search provenance
@@ -168,10 +175,12 @@ class ArtAuthenticationAgent:
         print("   ✓ Provenance search complete")
         print(f"   - Records found: {auction_results.get('records_found', 0)}")
         print(
-            f"   - Owners verified: {provenance_combined['provenance_chain_length']}"
+            "   - Owners verified: "
+            f"{provenance_combined['provenance_chain_length']}"
         )
         print(
-            f"   - Theft status: {theft_results.get('theft_status', 'unknown')}"
+            "   - Theft status: "
+            f"{theft_results.get('theft_status', 'unknown')}"
         )
 
         # Step 3: Analyze and calculate score
@@ -184,10 +193,12 @@ class ArtAuthenticationAgent:
 
         print("   ✓ Analysis complete")
         print(
-            f"   - Overall Score: {authentication_result.get('overall_authentication_score')}/100"
+            "   - Overall Score: "
+            f"{authentication_result.get('overall_authentication_score')}/100"
         )
         print(
-            f"   - Confidence Level: {authentication_result.get('confidence_level').upper()}"
+            "   - Confidence Level: "
+            f"{authentication_result.get('confidence_level').upper()}"
         )
 
         # Step 4: Generate report
@@ -209,10 +220,12 @@ class ArtAuthenticationAgent:
         )
         print("   ✓ Report generated")
         print(
-            f"   - Report ID: {report.get('report_metadata', {}).get('report_id')}"
+            "   - Report ID: "
+            f"{report.get('report_metadata', {}).get('report_id')}"
         )
         print(
-            f"   - Certification Level: {report.get('certification', {}).get('certification_level')}"
+            "   - Certification Level: "
+            f"{report.get('certification', {}).get('certification_level')}"
         )
 
         return {
@@ -232,8 +245,7 @@ class ArtAuthenticationAgent:
     def generate_expert_opinion(
         self, authentication_data: dict[str, Any]
     ) -> str:
-        """
-        Generate expert opinion using Agent Framework with LLM.
+        """Generate expert opinion using Agent Framework with LLM.
 
         Args:
             authentication_data: Complete authentication analysis data
@@ -242,30 +254,16 @@ class ArtAuthenticationAgent:
             Expert opinion text
         """
         if not self.client:
-            return "Expert opinion unavailable - Agent Framework client not configured"
+            return (
+                "Expert opinion unavailable - Agent "
+                "Framework client not configured"
+            )
 
         try:
-            # Prepare context for LLM
-            score = authentication_data.get("authentication_result", {}).get(
-                "overall_authentication_score", 0
-            )
-            verdict = authentication_data.get("authentication_result", {}).get(
-                "authentication_verdict", ""
-            )
-            risks = authentication_data.get("authentication_result", {}).get(
-                "risk_assessment", {}
-            )
-
-            prompt = f"""
-            Based on the following artwork authentication analysis, provide a concise expert opinion:
-            
-            Authentication Score: {score}/100
-            Verdict: {verdict}
-            Risk Assessment: {json.dumps(risks, indent=2)}
-            
-            Provide a professional, expert perspective on the authenticity and any additional considerations 
-            for potential buyers or museum curators.
-            """
+            result = authentication_data.get("authentication_result", {})
+            score = result.get("overall_authentication_score", 0)
+            verdict = result.get("authentication_verdict", "")
+            risks = result.get("risk_assessment", {})
 
             # Call Agent Framework client for LLM response
             # Note: This requires proper configuration with Foundry
@@ -278,16 +276,15 @@ class ArtAuthenticationAgent:
             The authentication analysis shows {risks.get("overall_risk_level", "medium")} risk level with 
             {risks.get("risk_count", 0)} identified considerations.
             
-            Recommendation: {authentication_data.get("authentication_result", {}).get("recommendation", "N/A")}
-            """
+            Recommendation: {result.get("recommendation", "N/A")}
+            """  # noqa: E501, W291, W293
 
         except Exception as e:
             print(f"Error generating expert opinion: {e}")
             return "Expert opinion generation failed"
 
     async def run_agent(self, user_query: str) -> str:
-        """
-        Run agent with user query (async for production use).
+        """Run agent with user query (async for production use).
 
         Args:
             user_query: User's question about artwork authentication
@@ -296,7 +293,10 @@ class ArtAuthenticationAgent:
             Agent response
         """
         if not self.client:
-            return "Agent not configured. Please set up Azure Foundry credentials in .env file"
+            return (
+                "Agent not configured. Please set up Azure Foundry "
+                "credentials in .env file"
+            )
 
         try:
             # In production, this would use actual Agent Framework agent
@@ -312,7 +312,7 @@ class ArtAuthenticationAgent:
             4. Receive comprehensive authentication report
             
             Use the dashboard or API to submit authentication requests.
-            """
+            """  # noqa: W293
 
             return response
 
@@ -322,13 +322,15 @@ class ArtAuthenticationAgent:
 
 
 def main():
-    """Main execution function"""
+    """Authenticate a sample artwork and save the JSON and text reports."""
     # Initialize agent
     agent = ArtAuthenticationAgent()
 
     # Example: Authenticate a sample artwork
     sample_artwork = {
-        "image_source": "/Users/kangsikseo/Downloads/0c9235dca33e775fe86a9d93977066f1-2000x2003.jpg.webp",
+        "image_source": (
+            "/Users/kangsikseo/Downloads/0c9235dca33e775fe86a9d93977066f1-2000x2003.jpg.webp"
+        ),
         "artist": "Unknown",
         "title": "Abstract Red Composition",
         "metadata": {
