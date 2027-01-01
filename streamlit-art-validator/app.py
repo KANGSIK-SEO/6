@@ -12,12 +12,17 @@ MODELS = {
 FAKE_KEYWORDS = ("artificial", "ai", "fake", "generated", "synthetic")
 REAL_KEYWORDS = ("human", "real", "authentic", "genuine")
 
-st.set_page_config(page_title="가짜 미술품 검증 서비스", page_icon="🎨", layout="centered")
+st.set_page_config(
+    page_title="가짜 미술품 검증 서비스", page_icon="🎨", layout="centered"
+)
 
 
 @st.cache_resource(show_spinner=False)
 def load_pipelines():
-    return {name: pipeline("image-classification", model=model_id) for name, model_id in MODELS.items()}
+    return {
+        name: pipeline("image-classification", model=model_id)
+        for name, model_id in MODELS.items()
+    }
 
 
 def fake_score(predictions):
@@ -50,13 +55,17 @@ with st.expander("⚠️ 사용 전 꼭 읽어주세요 (한계 안내)", expand
         """
     )
 
-uploaded = st.file_uploader("검증할 미술품 이미지를 업로드하세요", type=["jpg", "jpeg", "png", "webp"])
+uploaded = st.file_uploader(
+    "검증할 미술품 이미지를 업로드하세요", type=["jpg", "jpeg", "png", "webp"]
+)
 
 if uploaded:
     image = Image.open(uploaded).convert("RGB")
     st.image(image, caption="업로드한 이미지", use_container_width=True)
 
-    with st.spinner("두 모델로 분석 중입니다... (최초 실행 시 모델 다운로드로 시간이 걸릴 수 있습니다)"):
+    with st.spinner(
+        "두 모델로 분석 중입니다... (최초 실행 시 모델 다운로드로 시간이 걸릴 수 있습니다)"
+    ):
         pipelines = load_pipelines()
         results = {name: pipe(image) for name, pipe in pipelines.items()}
 
@@ -68,7 +77,9 @@ if uploaded:
 
     st.subheader("검증 결과")
     if combined >= 0.5:
-        st.error(f"🔴 위작(AI 생성) 가능성 높음 — 종합 위작 지수 {combined:.0%}")
+        st.error(
+            f"🔴 위작(AI 생성) 가능성 높음 — 종합 위작 지수 {combined:.0%}"
+        )
     elif combined >= 0.2:
         st.warning(f"🟡 판단 불확실 — 종합 위작 지수 {combined:.0%}")
     else:
@@ -77,13 +88,19 @@ if uploaded:
     st.markdown("#### 모델별 상세 결과")
     for name, preds in results.items():
         st.markdown(f"**{name}**")
-        st.progress(scores[name], text=f"위작(AI 생성) 확률 {scores[name]:.1%}")
+        st.progress(
+            scores[name], text=f"위작(AI 생성) 확률 {scores[name]:.1%}"
+        )
         st.json(preds)
 
-    st.caption("종합 위작 지수 = 두 모델이 예측한 '인공적/AI 생성' 라벨 확률 중 더 높은 값")
+    st.caption(
+        "종합 위작 지수 = 두 모델이 예측한 '인공적/AI 생성' 라벨 확률 중 더 높은 값"
+    )
 
 st.sidebar.header("모델 정보")
 for name, model_id in MODELS.items():
     st.sidebar.markdown(f"- [{name}](https://huggingface.co/{model_id})")
 st.sidebar.markdown("---")
-st.sidebar.caption("두 모델 모두 실제(사진/전통 회화) 이미지와 AI 생성 이미지를 구분하도록 학습된 공개 모델입니다.")
+st.sidebar.caption(
+    "두 모델 모두 실제(사진/전통 회화) 이미지와 AI 생성 이미지를 구분하도록 학습된 공개 모델입니다."
+)

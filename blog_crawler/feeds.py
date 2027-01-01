@@ -16,82 +16,155 @@ FEEDS = [
     # Silicon Valley / US
     # ------------------------------------------------------------------ #
     # Google
-    {"company": "Google (The Keyword)", "region": "usa", "category": "general",
-     "url": "https://blog.google/rss/"},
-    {"company": "Google Research", "region": "usa", "category": "ai",
-     "url": "https://research.google/blog/rss/"},
-    {"company": "Google Developers", "region": "usa", "category": "engineering",
-     "url": "https://developers.googleblog.com/feeds/posts/default"},
-
+    {
+        "company": "Google (The Keyword)",
+        "region": "usa",
+        "category": "general",
+        "url": "https://blog.google/rss/",
+    },
+    {
+        "company": "Google Research",
+        "region": "usa",
+        "category": "ai",
+        "url": "https://research.google/blog/rss/",
+    },
+    {
+        "company": "Google Developers",
+        "region": "usa",
+        "category": "engineering",
+        "url": "https://developers.googleblog.com/feeds/posts/default",
+    },
     # Microsoft
-    {"company": "Microsoft", "region": "usa", "category": "general",
-     "url": "https://blogs.microsoft.com/feed/"},
-    {"company": "Microsoft AI", "region": "usa", "category": "ai",
-     "url": "https://blogs.microsoft.com/ai/feed/"},
-    {"company": "Microsoft Research", "region": "usa", "category": "ai",
-     "url": "https://www.microsoft.com/en-us/research/feed/"},
-
+    {
+        "company": "Microsoft",
+        "region": "usa",
+        "category": "general",
+        "url": "https://blogs.microsoft.com/feed/",
+    },
+    {
+        "company": "Microsoft AI",
+        "region": "usa",
+        "category": "ai",
+        "url": "https://blogs.microsoft.com/ai/feed/",
+    },
+    {
+        "company": "Microsoft Research",
+        "region": "usa",
+        "category": "ai",
+        "url": "https://www.microsoft.com/en-us/research/feed/",
+    },
     # Amazon / AWS
-    {"company": "AWS News", "region": "usa", "category": "cloud",
-     "url": "https://aws.amazon.com/blogs/aws/feed/"},
-    {"company": "AWS Machine Learning", "region": "usa", "category": "ai",
-     "url": "https://aws.amazon.com/blogs/machine-learning/feed/"},
-    {"company": "Amazon Science", "region": "usa", "category": "ai",
-     "url": "https://www.amazon.science/index.rss"},
-
+    {
+        "company": "AWS News",
+        "region": "usa",
+        "category": "cloud",
+        "url": "https://aws.amazon.com/blogs/aws/feed/",
+    },
+    {
+        "company": "AWS Machine Learning",
+        "region": "usa",
+        "category": "ai",
+        "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+    },
+    {
+        "company": "Amazon Science",
+        "region": "usa",
+        "category": "ai",
+        "url": "https://www.amazon.science/index.rss",
+    },
     # Meta
-    {"company": "Meta Engineering", "region": "usa", "category": "engineering",
-     "url": "https://engineering.fb.com/feed/"},
-    {"company": "Meta AI", "region": "usa", "category": "ai",
-     "url": "https://ai.meta.com/blog/rss/"},
-
+    {
+        "company": "Meta Engineering",
+        "region": "usa",
+        "category": "engineering",
+        "url": "https://engineering.fb.com/feed/",
+    },
+    {
+        "company": "Meta AI",
+        "region": "usa",
+        "category": "ai",
+        "url": "https://ai.meta.com/blog/rss/",
+    },
     # Apple
-    {"company": "Apple Machine Learning", "region": "usa", "category": "ai",
-     "url": "https://machinelearning.apple.com/rss.xml"},
-
+    {
+        "company": "Apple Machine Learning",
+        "region": "usa",
+        "category": "ai",
+        "url": "https://machinelearning.apple.com/rss.xml",
+    },
     # Netflix
-    {"company": "Netflix Tech", "region": "usa", "category": "engineering",
-     "url": "https://netflixtechblog.com/feed"},
-
+    {
+        "company": "Netflix Tech",
+        "region": "usa",
+        "category": "engineering",
+        "url": "https://netflixtechblog.com/feed",
+    },
     # Uber
-    {"company": "Uber Engineering", "region": "usa", "category": "engineering",
-     "url": "https://www.uber.com/blog/engineering/rss/"},
-
+    {
+        "company": "Uber Engineering",
+        "region": "usa",
+        "category": "engineering",
+        "url": "https://www.uber.com/blog/engineering/rss/",
+    },
     # Cloudflare
-    {"company": "Cloudflare", "region": "usa", "category": "engineering",
-     "url": "https://blog.cloudflare.com/rss/"},
-
+    {
+        "company": "Cloudflare",
+        "region": "usa",
+        "category": "engineering",
+        "url": "https://blog.cloudflare.com/rss/",
+    },
     # GitHub
-    {"company": "GitHub", "region": "usa", "category": "engineering",
-     "url": "https://github.blog/feed/"},
-
+    {
+        "company": "GitHub",
+        "region": "usa",
+        "category": "engineering",
+        "url": "https://github.blog/feed/",
+    },
     # Stripe
-    {"company": "Stripe", "region": "usa", "category": "engineering",
-     "url": "https://stripe.com/blog/feed.rss"},
-
+    {
+        "company": "Stripe",
+        "region": "usa",
+        "category": "engineering",
+        "url": "https://stripe.com/blog/feed.rss",
+    },
     # OpenAI
-    {"company": "OpenAI", "region": "usa", "category": "ai",
-     "url": "https://openai.com/news/rss.xml"},
-
+    {
+        "company": "OpenAI",
+        "region": "usa",
+        "category": "ai",
+        "url": "https://openai.com/news/rss.xml",
+    },
     # NVIDIA
-    {"company": "NVIDIA", "region": "usa", "category": "ai",
-     "url": "https://blogs.nvidia.com/feed/"},
-
+    {
+        "company": "NVIDIA",
+        "region": "usa",
+        "category": "ai",
+        "url": "https://blogs.nvidia.com/feed/",
+    },
     # ------------------------------------------------------------------ #
     # China
     # ------------------------------------------------------------------ #
     # Meituan (well maintained engineering RSS)
-    {"company": "Meituan Tech", "region": "china", "category": "engineering",
-     "url": "https://tech.meituan.com/feed/"},
-
+    {
+        "company": "Meituan Tech",
+        "region": "china",
+        "category": "engineering",
+        "url": "https://tech.meituan.com/feed/",
+    },
     # Alibaba Cloud (English)
-    {"company": "Alibaba Cloud", "region": "china", "category": "cloud",
-     "url": "https://www.alibabacloud.com/blog/rss"},
-
+    {
+        "company": "Alibaba Cloud",
+        "region": "china",
+        "category": "cloud",
+        "url": "https://www.alibabacloud.com/blog/rss",
+    },
     # Baidu Research
-    {"company": "Baidu Research", "region": "china", "category": "ai",
-     "url": "http://research.baidu.com/Blog/rss"},
-
+    {
+        "company": "Baidu Research",
+        "region": "china",
+        "category": "ai",
+        "url": "http://research.baidu.com/Blog/rss",
+    },
     # DiDi / others frequently expose RSS via Medium-style feeds; add here.
     # ByteDance / Tencent / Huawei mostly publish on WeChat and do not offer
     # stable public RSS -- see README for how to add scraper-backed sources.

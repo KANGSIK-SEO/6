@@ -37,7 +37,9 @@ from email.utils import parsedate_to_datetime
 try:
     import requests
 except ImportError:  # pragma: no cover
-    sys.exit("This tool requires the 'requests' package. Run: pip install requests")
+    sys.exit(
+        "This tool requires the 'requests' package. Run: pip install requests"
+    )
 
 from feeds import filter_feeds
 
@@ -187,8 +189,9 @@ def _parse_feed(content):
 def fetch_feed(feed, timeout, session):
     """Fetch and parse a single feed. Returns (articles, error)."""
     try:
-        resp = session.get(feed["url"], timeout=timeout,
-                           headers={"User-Agent": USER_AGENT})
+        resp = session.get(
+            feed["url"], timeout=timeout, headers={"User-Agent": USER_AGENT}
+        )
         resp.raise_for_status()
         articles = _parse_feed(resp.content)
     except requests.RequestException as exc:
@@ -205,7 +208,9 @@ def fetch_feed(feed, timeout, session):
 
 def crawl(feeds, days=7, limit_per_feed=0, timeout=20, workers=8):
     """Crawl every feed concurrently and return (articles, errors)."""
-    cutoff = datetime.now(timezone.utc) - timedelta(days=days) if days else None
+    cutoff = (
+        datetime.now(timezone.utc) - timedelta(days=days) if days else None
+    )
     all_articles = []
     errors = {}
 
@@ -224,7 +229,9 @@ def crawl(feeds, days=7, limit_per_feed=0, timeout=20, workers=8):
 
             # newest first; entries without a date sink to the bottom
             articles.sort(
-                key=lambda a: a["published"] or datetime.min.replace(tzinfo=timezone.utc),
+                key=lambda a: (
+                    a["published"] or datetime.min.replace(tzinfo=timezone.utc)
+                ),
                 reverse=True,
             )
             kept = []
@@ -253,7 +260,9 @@ def crawl(feeds, days=7, limit_per_feed=0, timeout=20, workers=8):
         deduped.append(art)
 
     deduped.sort(
-        key=lambda a: a["published"] or datetime.min.replace(tzinfo=timezone.utc),
+        key=lambda a: (
+            a["published"] or datetime.min.replace(tzinfo=timezone.utc)
+        ),
         reverse=True,
     )
     return deduped, errors
@@ -285,13 +294,17 @@ def to_console(articles, errors):
 
 def to_markdown(articles, errors):
     lines = [f"# Tech Blog Digest ({datetime.now().strftime('%Y-%m-%d')})", ""]
-    lines.append(f"_{len(articles)} article(s)_", )
+    lines.append(
+        f"_{len(articles)} article(s)_",
+    )
     lines.append("")
     current_region = None
     for art in sorted(articles, key=lambda a: (a["region"], a["company"])):
         if art["region"] != current_region:
             current_region = art["region"]
-            label = "Silicon Valley / US" if current_region == "usa" else "China"
+            label = (
+                "Silicon Valley / US" if current_region == "usa" else "China"
+            )
             lines.append(f"## {label}")
             lines.append("")
         lines.append(
@@ -317,7 +330,9 @@ def to_json(articles, errors):
                 "category": a["category"],
                 "title": a["title"],
                 "url": a["url"],
-                "published": a["published"].isoformat() if a["published"] else None,
+                "published": a["published"].isoformat()
+                if a["published"]
+                else None,
                 "summary": a["summary"],
             }
             for a in articles
@@ -333,61 +348,102 @@ def to_json(articles, errors):
 def build_parser():
     p = argparse.ArgumentParser(
         description="Crawl latest blog articles from Silicon Valley and "
-                    "Chinese tech companies.",
+        "Chinese tech companies.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    p.add_argument("--region", choices=["usa", "china"],
-                   help="only crawl feeds from this region")
-    p.add_argument("--company", help="substring match on company name "
-                                     "(e.g. 'google')")
-    p.add_argument("--category", help="substring match on category "
-                                      "(e.g. 'ai', 'cloud', 'engineering')")
-    p.add_argument("--days", type=int, default=7,
-                   help="only keep posts published within N days; undated "
-                        "posts are dropped when this is > 0 "
-                        "(0 = no date filter, keep everything; default: 7)")
-    p.add_argument("--limit", type=int, default=0,
-                   help="max articles per feed (0 = unlimited)")
-    p.add_argument("--format", choices=["console", "json", "markdown"],
-                   default="console", help="output format (default: console)")
+    p.add_argument(
+        "--region",
+        choices=["usa", "china"],
+        help="only crawl feeds from this region",
+    )
+    p.add_argument(
+        "--company", help="substring match on company name (e.g. 'google')"
+    )
+    p.add_argument(
+        "--category",
+        help="substring match on category (e.g. 'ai', 'cloud', 'engineering')",
+    )
+    p.add_argument(
+        "--days",
+        type=int,
+        default=7,
+        help="only keep posts published within N days; undated "
+        "posts are dropped when this is > 0 "
+        "(0 = no date filter, keep everything; default: 7)",
+    )
+    p.add_argument(
+        "--limit",
+        type=int,
+        default=0,
+        help="max articles per feed (0 = unlimited)",
+    )
+    p.add_argument(
+        "--format",
+        choices=["console", "json", "markdown"],
+        default="console",
+        help="output format (default: console)",
+    )
     p.add_argument("--output", help="write to this file instead of stdout")
-    p.add_argument("--timeout", type=int, default=20,
-                   help="per-request timeout in seconds (default: 20)")
-    p.add_argument("--workers", type=int, default=8,
-                   help="number of concurrent fetchers (default: 8)")
-    p.add_argument("--list-feeds", action="store_true",
-                   help="list configured feeds and exit")
+    p.add_argument(
+        "--timeout",
+        type=int,
+        default=20,
+        help="per-request timeout in seconds (default: 20)",
+    )
+    p.add_argument(
+        "--workers",
+        type=int,
+        default=8,
+        help="number of concurrent fetchers (default: 8)",
+    )
+    p.add_argument(
+        "--list-feeds",
+        action="store_true",
+        help="list configured feeds and exit",
+    )
     return p
 
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
 
-    feeds = filter_feeds(region=args.region, company=args.company,
-                         category=args.category)
+    feeds = filter_feeds(
+        region=args.region, company=args.company, category=args.category
+    )
     if not feeds:
         sys.exit("No feeds match the given filters. Try --list-feeds.")
 
     if args.list_feeds:
         for f in feeds:
-            print(f"{f['region']:<6} {f['company']:<26} {f['category']:<12} "
-                  f"{f['url']}")
+            print(
+                f"{f['region']:<6} {f['company']:<26} {f['category']:<12} "
+                f"{f['url']}"
+            )
         return 0
 
     print(f"Crawling {len(feeds)} feed(s)...", file=sys.stderr)
     articles, errors = crawl(
-        feeds, days=args.days, limit_per_feed=args.limit,
-        timeout=args.timeout, workers=args.workers,
+        feeds,
+        days=args.days,
+        limit_per_feed=args.limit,
+        timeout=args.timeout,
+        workers=args.workers,
     )
 
-    renderers = {"console": to_console, "json": to_json, "markdown": to_markdown}
+    renderers = {
+        "console": to_console,
+        "json": to_json,
+        "markdown": to_markdown,
+    }
     output = renderers[args.format](articles, errors)
 
     if args.output:
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(output + "\n")
-        print(f"Wrote {len(articles)} article(s) to {args.output}",
-              file=sys.stderr)
+        print(
+            f"Wrote {len(articles)} article(s) to {args.output}",
+            file=sys.stderr,
+        )
     else:
         print(output)
     return 0
